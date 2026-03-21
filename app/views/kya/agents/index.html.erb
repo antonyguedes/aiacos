@@ -1,0 +1,171 @@
+<div class="page-header">
+  <div class="header-content">
+    <h1>Security Agents</h1>
+    <p class="subtitle">Managing interceptors and intent evaluation thresholds</p>
+  </div>
+  <%= link_to "New Agent", new_kya_agent_path, class: "btn btn-primary" %>
+</div>
+
+<div class="glass-card table-container">
+  <table class="premium-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Threshold</th>
+        <th>Policies</th>
+        <th>Status</th>
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @agents.each do |agent| %>
+        <tr>
+          <td>
+            <div class="agent-name-cell">
+              <%= link_to agent.name, kya_agent_path(agent), class: "agent-link" %>
+            </div>
+          </td>
+          <td>
+            <span class="threshold-badge"><%= agent.threshold %></span>
+          </td>
+          <td>
+            <span class="policy-count"><%= agent.policies.active.count %> active</span>
+          </td>
+          <td>
+            <span class="status-indicator <%= agent.active? ? 'status-active' : 'status-inactive' %>">
+              <%= agent.active? ? 'Active' : 'Inactive' %>
+            </span>
+          </td>
+          <td class="actions-col">
+            <div class="action-group">
+              <%= link_to "Edit", edit_kya_agent_path(agent), class: "action-link" %>
+              <%= button_to "Remove", kya_agent_path(agent), method: :delete,
+                    data: { turbo_confirm: "Are you sure?" },
+                    class: "action-delete" %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .table-container {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .premium-table th {
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .premium-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+  }
+
+  .premium-table tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .agent-link {
+    font-weight: 600;
+    color: #fff;
+    font-size: 1.05rem;
+  }
+
+  .threshold-badge {
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: monospace;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+  }
+
+  .status-indicator {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .status-active {
+    background: rgba(52, 199, 89, 0.1);
+    color: #34c759;
+    border: 1px solid rgba(52, 199, 89, 0.2);
+  }
+
+  .status-inactive {
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+    border: 1px solid rgba(255, 59, 48, 0.2);
+  }
+
+  .actions-col {
+    text-align: right;
+  }
+
+  .action-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .action-link {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .action-link:hover {
+    color: var(--accent);
+  }
+
+  .action-delete {
+    background: none;
+    border: none;
+    color: #ff3b30;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+
+  .action-delete:hover {
+    opacity: 1;
+  }
+</style>

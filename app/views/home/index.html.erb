@@ -1,0 +1,144 @@
+<div class="hero-wrapper">
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  
+  <div class="hero-content">
+    <div class="logo-container">
+      <img src="/logo.png" alt="AIacos Logo" class="hero-logo">
+    </div>
+    
+    <h1 class="hero-title">
+      The Intelligence Layer <br>
+      <span class="text-gradient">Securing Agent Intent</span>
+    </h1>
+    
+    <p class="hero-subtitle">
+      AIacos is the world's first intent-aware firewall for autonomous agents. 
+      Protect your infrastructure from misaligned AI actions in real-time.
+    </p>
+    
+    <div class="hero-actions">
+      <%= link_to "Access Dashboard", kya_login_path, class: "btn btn-primary btn-lg" %>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hero-wrapper {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 0 24px;
+  }
+
+  /* Dynamic Glow Effects */
+  .glow-1 {
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(106, 13, 173, 0.15) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: 0;
+    animation: float 10s infinite alternate;
+  }
+
+  .glow-2 {
+    position: absolute;
+    bottom: 10%;
+    right: 15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: 0;
+    animation: float 12s infinite alternate-reverse;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .logo-container {
+    margin-bottom: 32px;
+  }
+
+  .hero-logo {
+    width: 180px;
+    filter: drop-shadow(0 0 15px rgba(106, 13, 173, 0.4));
+    transition: transform 0.3s ease;
+  }
+
+  .hero-logo:hover {
+    transform: scale(1.05);
+  }
+
+  .hero-title {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-lg {
+    padding: 16px 48px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 40px); }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+    .hero-logo {
+      width: 140px;
+    }
+  }
+</style>

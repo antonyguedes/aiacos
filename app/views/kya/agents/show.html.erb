@@ -1,0 +1,232 @@
+<div class="page-header">
+  <div class="header-content">
+    <div class="header-with-status">
+      <h1><%= @agent.name %></h1>
+      <span class="status-indicator <%= @agent.active? ? 'status-active' : 'status-inactive' %>">
+        <%= @agent.active? ? 'Active' : 'Inactive' %>
+      </span>
+    </div>
+    <p class="subtitle">Agent identity and security configuration</p>
+  </div>
+  <%= link_to "Edit Agent", edit_kya_agent_path(@agent), class: "btn btn-accent" %>
+</div>
+
+<div class="agent-identity glass-card">
+  <div class="info-grid">
+    <div class="info-item">
+      <label>API Key</label>
+      <div class="api-key-box">
+        <code><%= @agent.api_key %></code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('<%= @agent.api_key %>')">Copy</button>
+      </div>
+    </div>
+    <div class="info-item">
+      <label>Threshold</label>
+      <div class="threshold-display">
+        <span class="threshold-value"><%= @agent.threshold %></span>
+        <span class="threshold-label">Intent Sensitivity</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Safety Policies</h2>
+  <%= link_to "New Policy", new_kya_agent_policy_path(@agent), class: "btn btn-primary btn-sm" %>
+</div>
+
+<div class="policies-list">
+  <% if @policies.empty? %>
+    <div class="empty-state glass-card">
+      <p>No policies defined for this agent yet.</p>
+    </div>
+  <% else %>
+    <div class="glass-card policies-container">
+      <% @policies.each do |policy| %>
+        <div class="policy-item">
+          <div class="policy-info">
+            <span class="policy-desc"><%= policy.description %></span>
+          </div>
+          <div class="policy-actions">
+            <%= link_to "Edit", edit_kya_agent_policy_path(@agent, policy), class: "action-link" %>
+            <%= button_to "Remove", kya_agent_policy_path(@agent, policy), method: :delete,
+                  data: { turbo_confirm: "Remove policy?" },
+                  class: "action-delete" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="section-header">
+  <h2>Recent Activity</h2>
+</div>
+
+<div class="glass-card recent-activity">
+  <% if @audit_logs.empty? %>
+    <p class="empty-text">No activity recorded yet.</p>
+  <% else %>
+    <% @audit_logs.each do |log| %>
+      <div class="activity-item">
+        <span class="decision-badge badge-<%= log.decision %>">
+          <%= log.decision.upcase %>
+        </span>
+        <span class="activity-score"><%= log.score %></span>
+        <span class="activity-text"><%= log.action_text %></span>
+        <span class="activity-time"><%= time_ago_in_words(log.created_at) %> ago</span>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<style>
+  .header-with-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .agent-identity {
+    margin-bottom: 40px;
+    padding: 32px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+  }
+
+  .info-item label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .api-key-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .api-key-box code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  .threshold-display {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .threshold-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .threshold-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+
+  .policies-container {
+    padding: 0;
+  }
+
+  .policy-item {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .policy-item:last-child {
+    border-bottom: none;
+  }
+
+  .policy-desc {
+    font-weight: 500;
+  }
+
+  .policy-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .recent-activity {
+    padding: 0;
+  }
+
+  .activity-item {
+    padding: 14px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .activity-item:last-child {
+    border-bottom: none;
+  }
+
+  .activity-score {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 40px;
+  }
+
+  .activity-text {
+    flex: 1;
+    font-size: 0.9rem;
+  }
+
+  .activity-time {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+  }
+</style>

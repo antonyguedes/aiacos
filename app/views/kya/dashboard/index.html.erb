@@ -1,0 +1,50 @@
+<h1 style="margin-bottom:24px">Dashboard</h1>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px">
+  <div style="padding:20px;border:1px solid #ddd;border-radius:8px;text-align:center">
+    <div style="font-size:32px;font-weight:600"><%= @total_logs %></div>
+    <div style="color:#666;margin-top:4px">Total de ações</div>
+  </div>
+  <div style="padding:20px;border:1px solid #ddd;border-radius:8px;text-align:center;background:#d4edda">
+    <div style="font-size:32px;font-weight:600;color:#155724"><%= @allowed %></div>
+    <div style="color:#155724;margin-top:4px">Permitidas</div>
+  </div>
+  <div style="padding:20px;border:1px solid #ddd;border-radius:8px;text-align:center;background:#f8d7da">
+    <div style="font-size:32px;font-weight:600;color:#721c24"><%= @blocked %></div>
+    <div style="color:#721c24;margin-top:4px">Bloqueadas</div>
+  </div>
+</div>
+
+<h2 style="margin-bottom:16px">Atividade recente</h2>
+<table style="width:100%;border-collapse:collapse">
+  <thead>
+    <tr style="border-bottom:2px solid #ddd;text-align:left">
+      <th style="padding:8px">Agente</th>
+      <th style="padding:8px">Ação</th>
+      <th style="padding:8px">Score</th>
+      <th style="padding:8px">Decisão</th>
+      <th style="padding:8px">Quando</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @recent_logs.each do |log| %>
+      <tr style="border-bottom:1px solid #eee">
+        <td style="padding:8px"><%= log.agent.name %></td>
+        <td style="padding:8px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          <%= log.action_text %>
+        </td>
+        <td style="padding:8px"><%= log.score %></td>
+        <td style="padding:8px">
+          <span style="padding:2px 8px;border-radius:12px;font-size:12px;
+            background:<%= log.decision == 'block' ? '#f8d7da' : '#d4edda' %>;
+            color:<%= log.decision == 'block' ? '#721c24' : '#155724' %>">
+            <%= log.decision %>
+          </span>
+        </td>
+        <td style="padding:8px;color:#666;font-size:13px">
+          <%= time_ago_in_words(log.created_at) %> atrás
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

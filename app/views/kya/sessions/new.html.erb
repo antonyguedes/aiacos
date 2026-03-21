@@ -1,0 +1,10 @@
+<div style="max-width:360px;margin:80px auto;padding:32px;border:1px solid #ddd;border-radius:8px">
+  <h2 style="margin-bottom:24px">KYA — Login</h2>
+  <%= form_with url: kya_login_path, method: :post do |f| %>
+    <div style="margin-bottom:16px">
+      <%= f.label :password, "Senha" %><br>
+      <%= f.password_field :password, style: "width:100%;padding:8px;margin-top:4px;border:1px solid #ccc;border-radius:4px" %>
+    </div>
+    <%= f.submit "Entrar", style: "width:100%;padding:10px;background:#1a1a2e;color:#fff;border:none;border-radius:4px;cursor:pointer" %>
+  <% end %>
+</div>

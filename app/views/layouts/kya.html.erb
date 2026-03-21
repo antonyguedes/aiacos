@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AIacos — Firewall de Intenção</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="kya-body">
+    <nav class="kya-navbar">
+      <div class="kya-container">
+        <div class="navbar-brand">
+          <%= link_to kya_root_path, class: "navbar-logo" do %>
+            <img src="/logo.png" alt="AIacos Logo" height="32">
+            <span>AIacos</span>
+          <% end %>
+        </div>
+        
+        <div class="navbar-links">
+          <%= link_to "Agents", kya_agents_path, class: "nav-link #{'active' if controller_name == 'agents'}" %>
+          <%= link_to "Audit Logs", kya_audit_logs_path, class: "nav-link #{'active' if controller_name == 'audit_logs'}" %>
+          <%= button_to kya_logout_path, method: :delete, class: "nav-logout" do %>
+            <span>Sign Out</span>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="kya-main kya-container">
+      <% if notice %>
+        <div class="toast toast-success">
+          <%= notice %>
+        </div>
+      <% end %>
+      <% if alert %>
+        <div class="toast toast-danger">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <div class="content-wrapper">
+        <%= yield %>
+      </div>
+    </main>
+
+    <style>
+      .kya-body {
+        background-color: var(--background);
+        color: var(--text);
+      }
+
+      .kya-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .kya-navbar {
+        background-color: var(--glass);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .kya-navbar .kya-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-link {
+        color: var(--text-muted);
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: var(--accent);
+      }
+
+      .nav-logout {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-muted);
+        padding: 6px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .nav-logout:hover {
+        background: rgba(255, 59, 48, 0.1);
+        border-color: rgba(255, 59, 48, 0.3);
+        color: #ff3b30;
+      }
+
+      .kya-main {
+        margin-top: 48px;
+        margin-bottom: 64px;
+      }
+
+      .toast {
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 32px;
+        font-weight: 500;
+        animation: slideInDown 0.4s ease-out;
+      }
+
+      .toast-success {
+        background: rgba(52, 199, 89, 0.1);
+        border: 1px solid rgba(52, 199, 89, 0.3);
+        color: #34c759;
+      }
+
+      .toast-danger {
+        background: rgba(255, 59, 48, 0.1);
+        border: 1px solid rgba(255, 59, 48, 0.3);
+        color: #ff3b30;
+      }
+
+      @keyframes slideInDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    </style>
+  </body>
+</html>

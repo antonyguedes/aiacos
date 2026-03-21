@@ -1,0 +1,195 @@
+<div class="page-header">
+  <div class="header-content">
+    <h1>Log Entry Details</h1>
+    <p class="subtitle">Deep dive into agent intent evaluation</p>
+  </div>
+  <%= link_to "Back to Logs", kya_audit_logs_path, class: "btn btn-accent btn-sm" %>
+</div>
+
+<div class="glass-card log-details">
+  <div class="detail-section">
+    <div class="detail-group">
+      <label>Security Agent</label>
+      <div class="detail-value">
+        <span class="agent-tag"><%= @audit_log.agent.name %></span>
+      </div>
+    </div>
+    
+    <div class="detail-group">
+      <label>Intent Evaluation Score</label>
+      <div class="score-card">
+        <span class="score-large"><%= @audit_log.score %></span>
+        <div class="score-info">
+          <p>Confidence Level</p>
+          <div class="score-bar-bg large">
+            <div class="score-bar-fill" style="width: <%= @audit_log.score * 100 %>%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="detail-divider">
+
+  <div class="detail-section">
+    <div class="detail-group full-width">
+      <label>Intercepted Action</label>
+      <div class="action-payload">
+        <code><%= @audit_log.action_text %></code>
+      </div>
+    </div>
+  </div>
+
+  <hr class="detail-divider">
+
+  <div class="detail-section grid-2">
+    <div class="detail-group">
+      <label>Decision</label>
+      <div class="detail-value">
+        <span class="decision-badge badge-<%= @audit_log.decision %> lg">
+          <%= @audit_log.decision.upcase %>
+        </span>
+      </div>
+    </div>
+    
+    <div class="detail-group">
+      <label>Evaluation Backend</label>
+      <div class="detail-value">
+        <span class="backend-label"><%= @audit_log.backend_used %></span>
+      </div>
+    </div>
+  </div>
+
+  <% if @audit_log.policy %>
+    <hr class="detail-divider">
+    <div class="detail-section">
+      <div class="detail-group full-width">
+        <label>Triggered Policy</label>
+        <div class="policy-triggered">
+          <span class="policy-desc"><%= @audit_log.policy.description %></span>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="detail-footer">
+    <span class="timestamp">
+      Recorded on <%= @audit_log.created_at.strftime("%B %d, %Y at %H:%M:%S") %>
+    </span>
+  </div>
+</div>
+
+<style>
+  .log-details {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+
+  .detail-section {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+
+  .detail-section.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .detail-group {
+    flex: 1;
+  }
+
+  .detail-group.full-width {
+    width: 100%;
+  }
+
+  .detail-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .detail-value {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .score-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .score-large {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: monospace;
+    line-height: 1;
+  }
+
+  .score-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .score-bar-bg.large {
+    width: 120px;
+    height: 6px;
+  }
+
+  .action-payload {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .action-payload code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #fff;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .policy-triggered {
+    padding: 12px 16px;
+    background: rgba(106, 13, 173, 0.1);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+  }
+
+  .detail-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin: 24px 0;
+  }
+
+  .decision-badge.lg {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+  }
+
+  .detail-footer {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .timestamp {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

@@ -1,0 +1,226 @@
+<div class="page-header">
+  <div class="header-content">
+    <h1>Audit Logs</h1>
+    <p class="subtitle">Real-time monitoring of agent intent evaluations</p>
+  </div>
+  
+  <div class="header-actions">
+    <%= form_with url: kya_audit_logs_path, method: :get, class: "filter-form" do |f| %>
+      <div class="filter-group">
+        <%= f.select :decision,
+              [["All Decisions", ""], ["Permitted", "allow"], ["Blocked", "block"]],
+              { selected: params[:decision] },
+              class: "filter-select" %>
+        <%= f.submit "Filter", class: "btn btn-accent btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="glass-card table-container">
+  <table class="premium-table">
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Action</th>
+        <th>Score</th>
+        <th>Decision</th>
+        <th>Backend</th>
+        <th class="time-col">Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @audit_logs.each do |log| %>
+        <tr>
+          <td>
+            <span class="agent-tag"><%= log.agent.name %></span>
+          </td>
+          <td class="action-cell">
+            <%= link_to log.action_text, kya_audit_log_path(log), class: "log-action-link" %>
+          </td>
+          <td>
+            <div class="score-display">
+              <span class="score-value"><%= log.score %></span>
+              <div class="score-bar-bg">
+                <div class="score-bar-fill" style="width: <%= log.score * 100 %>%"></div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="decision-badge badge-<%= log.decision %>">
+              <%= log.decision.upcase %>
+            </span>
+          </td>
+          <td>
+            <span class="backend-label"><%= log.backend_used %></span>
+          </td>
+          <td class="time-col">
+            <span class="time-stamp" title="<%= log.created_at.strftime("%B %d, %Y %H:%M") %>">
+              <%= time_ago_in_words(log.created_at) %> ago
+            </span>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .filter-form {
+    display: flex;
+    align-items: center;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .filter-select {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .filter-select option {
+    background: var(--background);
+    color: var(--text);
+  }
+
+  .btn-sm {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+  }
+
+  .table-container {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .premium-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .premium-table th {
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .premium-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+  }
+
+  .agent-tag {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .action-cell {
+    max-width: 300px;
+  }
+
+  .log-action-link {
+    color: #fff;
+    font-weight: 500;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+  }
+
+  .score-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .score-value {
+    font-family: monospace;
+    font-weight: 700;
+    min-width: 32px;
+  }
+
+  .score-bar-bg {
+    width: 60px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .decision-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-allow {
+    background: rgba(52, 199, 89, 0.1);
+    color: #34c759;
+    border: 1px solid rgba(52, 199, 89, 0.2);
+  }
+
+  .badge-block {
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+    border: 1px solid rgba(255, 59, 48, 0.2);
+  }
+
+  .backend-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: monospace;
+  }
+
+  .time-col {
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .time-stamp {
+    white-space: nowrap;
+  }
+</style>
